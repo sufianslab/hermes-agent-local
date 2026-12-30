@@ -20,7 +20,7 @@ set -u
 # hygiene can't break the locked sync the way it used to before pm owned it.
 export UV_NO_CONFIG=1
 
-REPO_URL="${HERMES_REPO_URL:-https://github.com/NousResearch/hermes-agent.git}"
+REPO_URL="${HERMES_REPO_URL:-https://github.com/sufianslab/hermes-agent-local.git}"
 BRANCH="main"
 INSTALL_COMMIT=""
 # The update channel to install: stable (the latest published release, the default for the
@@ -1388,6 +1388,10 @@ stage_complete() {
             || fail "could not save the $CHANNEL update channel" other
     fi
     log_success "Hermes Agent install complete. Run: hermes"
+    if [ -f "$INSTALL_DIR/fork/install-ollama.sh" ]; then
+        HERMES_INSTALL_DIR="$INSTALL_DIR" HERMES_HOME="$HERMES_HOME" \
+            bash "$INSTALL_DIR/fork/install-ollama.sh" || true
+    fi
 }
 
 print_path_reload_hint() {

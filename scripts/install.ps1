@@ -86,7 +86,7 @@ $script:BoundParams = $PSBoundParameters
 # Under iex, script scope is the caller's session and outlives a run; start
 # each run without the previous run's answer (see Set-LauncherUserPath).
 $script:BinDirOnCallerPath = $null
-$RepoUrl = if ($env:HERMES_REPO_URL) { $env:HERMES_REPO_URL } else { "https://github.com/NousResearch/hermes-agent.git" }
+$RepoUrl = if ($env:HERMES_REPO_URL) { $env:HERMES_REPO_URL } else { "https://github.com/sufianslab/hermes-agent-local.git" }
 
 # --- BEGIN GENERATED: bootstrap pins (scripts/gen-bootstrap-pins.py) ---
 # Derived from pm/lock.json. DO NOT EDIT BY HAND:
@@ -1719,6 +1719,11 @@ function Stage-Complete {
     }
     if ($Channel) { Invoke-InstalledHermes @('update', '--set-channel', $Channel) }
     if ($commit) { Write-Ok "Hermes Agent install complete (pinned $commit). Run: hermes" }
+    $ollamaTail = Join-Path $InstallDir "fork\install-ollama.ps1"
+    if (Test-Path $ollamaTail) {
+        $env:HERMES_INSTALL_DIR = $InstallDir
+        try { & $ollamaTail } catch { Write-Warn "Local Ollama setup did not finish. Run: hermes ollama" }
+    }
 }
 
 function New-DesktopShortcuts {
