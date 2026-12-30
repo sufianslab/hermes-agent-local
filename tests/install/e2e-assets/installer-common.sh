@@ -15,7 +15,8 @@ arm_source_redirect() {
   export HERMES_E2E_REAL_GIT="$real_git"
   # A global file survives install.sh replacing GIT_CONFIG_COUNT/KEY_n/VALUE_n.
   printf '' > "$cfg"
-  for url in "$actual" "$https" "$ssh"; do
+  local fork_https='https://github.com/sufianslab/hermes-agent-local.git'
+  for url in "$actual" "$https" "$ssh" "$fork_https"; do
     "$real_git" config --file "$cfg" --add "url.file://$serve.insteadOf" "$url"
   done
   export GIT_CONFIG_GLOBAL="$cfg"

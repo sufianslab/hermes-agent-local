@@ -4661,6 +4661,7 @@ def _guard_corrupt_user_config() -> None:
 
 def main():
     """CLI entry point for the gateway."""
+    from hermes_ollama.launch import prepare_launch; prepare_launch()
     # Before any config-dependent startup (watchdog, DB opens, provider resolution).
     _guard_corrupt_user_config()
     from hermes_cli.resource_limits import apply_malloc_arena_max  # runs before any thread (glibc latches)
@@ -4786,7 +4787,6 @@ def _exit_after_graceful_shutdown(exit_code: int) -> None:
     for _step in (_stop_shell_hooks, _release_locks, _mark_exited, _flush_metrics, _write_cpu_profile, _drain_logs):
         _best_effort(_step)
     os._exit(exit_code)
-
 
 if __name__ == "__main__":
     main()

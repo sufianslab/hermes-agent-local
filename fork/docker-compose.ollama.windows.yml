@@ -1,0 +1,31 @@
+# Windows Docker Desktop overlay. Stock Windows compose has no host network,
+# so both services share a bridge and Hermes uses the Ollama service name.
+#
+#   docker compose -f docker-compose.windows.yml -f fork/docker-compose.ollama.windows.yml up -d
+#
+# GPU devices are not reserved. CPU inference works and is slow.
+
+services:
+  ollama:
+    image: ollama/ollama:0.40.26
+    container_name: hermes-ollama
+    restart: unless-stopped
+    volumes:
+      - hermes-ollama-models:/root/.ollama
+    expose:
+      - "11434"
+
+  gateway:
+    depends_on:
+      - ollama
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+
+  dashboard:
+    depends_on:
+      - ollama
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+
+volumes:
+  hermes-ollama-models:

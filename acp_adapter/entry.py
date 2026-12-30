@@ -176,6 +176,9 @@ def main(argv: list[str] | None = None) -> None:
             sys.exit(rc)
         return
 
+    from hermes_ollama.launch import prepare_launch
+    prepare_launch(argv)
+
     _setup_logging()
     _load_env()
 

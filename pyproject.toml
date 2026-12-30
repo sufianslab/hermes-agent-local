@@ -773,6 +773,8 @@ include = [
   "bots.*",
   "terminal_backends",
   "terminal_backends.*",
+  "hermes_ollama",
+  "hermes_ollama.*",
 ]
 
 [tool.setuptools.package-data]
@@ -800,6 +802,7 @@ plugins = ["**/plugin.yaml", "**/plugin.yml", "config_backends/remote/vendor/**/
 # Without it a sealed wheel installs the pm package but has no pins to
 # realize — the pm store would be empty.
 pm = ["lock.json", "artifact-mirror.json", "signed-artifacts.json", "pyproject.toml", "uv.lock"]
+hermes_ollama = ["ollama-pin.json"]
 # Bot Desktop starts Xvnc + Xfce through a shell launcher and seeds the wallpaper; both are read
 # via Path(__file__).parent in bots/desktop/runtime.py and vanish from sealed wheels otherwise.
 bots = ["desktop/launcher.sh", "desktop/wallpaper.png"]

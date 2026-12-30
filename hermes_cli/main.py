@@ -3084,6 +3084,8 @@ def main():
         exec_in_container(container_info, sys.argv[1:], explicit_profile=explicit_cli_profile())
         sys.exit(1)  # unreachable: execve replaces the process or raises
 
+    from hermes_ollama.launch import prepare_launch
+    if (_ollama_rc := prepare_launch()) is not None: sys.exit(_ollama_rc)
     if _try_termux_fast_tui_launch():
         return
     if _try_termux_fast_cli_launch():
@@ -3133,7 +3135,5 @@ def main():
             sys.exit(rc)
     else:
         parser.print_help()
-
-
 if __name__ == "__main__":
     main()

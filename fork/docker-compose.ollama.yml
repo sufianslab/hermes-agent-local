@@ -1,0 +1,34 @@
+# Linux overlay: start Hermes and Ollama together.
+#
+#   HERMES_UID=$(id -u) HERMES_GID=$(id -g) \
+#     docker compose -f docker-compose.yml -f fork/docker-compose.ollama.yml up -d
+#
+# Stock Linux compose uses host networking, so Hermes reaches Ollama at
+# http://127.0.0.1:11434/v1. GPU devices are not reserved. CPU inference works
+# and is slow. Model blobs live in the named volume, not in the image.
+
+services:
+  ollama:
+    image: ollama/ollama:0.40.26
+    container_name: hermes-ollama
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - OLLAMA_HOST=127.0.0.1:11434
+    volumes:
+      - hermes-ollama-models:/root/.ollama
+
+  gateway:
+    depends_on:
+      - ollama
+    environment:
+      - OLLAMA_HOST=127.0.0.1:11434
+
+  dashboard:
+    depends_on:
+      - ollama
+    environment:
+      - OLLAMA_HOST=127.0.0.1:11434
+
+volumes:
+  hermes-ollama-models:
