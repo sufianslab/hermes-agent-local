@@ -36,11 +36,10 @@ _SHA_BRACKET = re.compile(r"\[(?P<sha>[^\]]+)\]")
 def _run_dump(image: str) -> str:
     """Return the stdout of ``docker run <image> dump``.
 
-    Relies on Docker's anonymous VOLUME for ``/opt/data`` (declared by the
-    Dockerfile) so the container's hermes user (UID 10000) can bootstrap
-    its config.  Anonymous volumes are auto-cleaned by ``--rm``, so unlike
-    a host bind-mount we don't have to chown anything to UID 10000 (which
-    would break cleanup on non-root hosts).
+    Uses the image's ``/opt/data`` directory so the container's hermes user
+    (UID 10000) can bootstrap its config.  ``--rm`` discards that writable
+    layer, so unlike a host bind-mount we don't have to chown anything to
+    UID 10000 (which would break cleanup on non-root hosts).
     """
     r = subprocess.run(
         ["docker", "run", "--rm", image, "dump"],
